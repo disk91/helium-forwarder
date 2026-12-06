@@ -7,7 +7,6 @@ import com.disk91.forwarder.api.interfaces.HeliumMqttDownlinkPayload;
 import com.disk91.forwarder.service.itf.ChirpstackEnqueue;
 import com.disk91.forwarder.service.itf.sub.QueueItem;
 import fr.ingeniousthings.tools.*;
-import org.apache.tomcat.util.codec.binary.Base64;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -167,7 +166,7 @@ public class DownlinkService {
 
         DelayedDownlink dl = new DelayedDownlink();
         dl.devEui = ds.devEui;
-        byte [] bPayload = Base64.decodeBase64(d.getPayload_raw());
+        byte [] bPayload = java.util.Base64.getDecoder().decode(d.getPayload_raw());
         if ( bPayload == null && d.getPayload_raw().compareToIgnoreCase("__clear_downlink_queue__") != 0 ) {
             log.debug("Dwn - Invalid payload");
             return false;
@@ -206,7 +205,7 @@ public class DownlinkService {
 
         DelayedDownlink dl = new DelayedDownlink();
         dl.devEui = deviceId;
-        byte [] bPayload = Base64.decodeBase64(d.getPayload_raw());
+        byte [] bPayload = java.util.Base64.getDecoder().decode(d.getPayload_raw());
         if ( bPayload == null && d.getPayload_raw().compareToIgnoreCase("__clear_downlink_queue__") != 0 ) {
             log.debug("Dwn - Invalid payload");
             return false;
@@ -326,7 +325,7 @@ public class DownlinkService {
             headers.add(HttpHeaders.AUTHORIZATION, "Bearer "+forwarderConfig.getChirpstackApiAdminKey());
             HttpEntity<ChirpstackEnqueue> he = new HttpEntity<ChirpstackEnqueue>(e,headers);
             String url=forwarderConfig.getChirpstackApiBase()+"/api/devices/"+o.devEui+"/queue";
-            log.debug("Do down {} with {} ( {} ) on port {}", o.devEui, Stuff.bytesToHex(Base64.decodeBase64(o.payloadB64)), e.getQueueItem().getData(), e.getQueueItem().getfPort());
+            log.debug("Do down {} with {} ( {} ) on port {}", o.devEui, Stuff.bytesToHex(java.util.Base64.getDecoder().decode(o.payloadB64)), e.getQueueItem().getData(), e.getQueueItem().getfPort());
             ResponseEntity<String> responseEntity =
                 restTemplate.exchange(
                     url,

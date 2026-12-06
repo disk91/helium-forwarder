@@ -26,7 +26,6 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.security.Keys;
-import org.postgresql.shaded.com.ongres.scram.common.bouncycastle.base64.Base64;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -69,7 +68,7 @@ public class UserService {
         // get the 2rd element of bearer xxxx.XXXXXX.xxxxx
         String [] split = bearer.split("\\.");
         if ( split.length >= 3 ) {
-            String decoded = new String(Base64.decode(split[1]));
+            String decoded = new String(java.util.Base64.getDecoder().decode(split[1]));
             ObjectMapper mapper = new ObjectMapper();
             try {
                 Claims claims = mapper.readValue(decoded, Claims.class);
